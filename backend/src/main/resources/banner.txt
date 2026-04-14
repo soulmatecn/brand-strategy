@@ -1,0 +1,9 @@
+${AnsiColor.RED}                ___       ________  ________  ________   ________
+${AnsiColor.BRIGHT_MAGENTA}               |\  \     |\   __  \|\   __  \|\   ___  \|\   ____\
+${AnsiColor.BLUE}               \ \  \    \ \  \|\  \ \  \|\  \ \  \\ \  \ \  \___|
+${AnsiColor.CYAN}                \ \  \    \ \  \\\  \ \  \\\  \ \  \\ \  \ \  \  ___
+${AnsiColor.GREEN}                 \ \  \____\ \  \\\  \ \  \\\  \ \  \\ \  \ \  \|\  \
+${AnsiColor.BRIGHT_GREEN}                  \ \_______\ \_______\ \_______\ \__\\ \__\ \_______\
+${AnsiColor.BRIGHT_CYAN}                   \|_______|\|_______|\|_______|\|__| \|__|\|_______|
+
+${AnsiColor.BLUE}:: BladeX ${blade.service.version} :: ${spring.application.name}:${AnsiColor.RED}${blade.env}${AnsiColor.BLUE} :: Running SpringBoot ${spring-boot.version} :: ${AnsiColor.BRIGHT_BLACK}

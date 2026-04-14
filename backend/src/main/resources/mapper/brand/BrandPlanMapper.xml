@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loong.modules.brand.mapper.BrandPlanMapper">
+
+    <select id="selectProvinceSummary" resultType="com.loong.modules.brand.entity.BrandPlan">
+        SELECT * FROM mc04_ism_brand_plan
+        WHERE za_occurrence_year = #{zaOccurrenceYear}
+          AND icom_code = #{icomCode}
+          AND mc04_brand_plan_phase = 'FORMULATE'
+          AND mc04_brand_plan_status = '04'
+        ORDER BY create_time DESC
+        LIMIT 1
+    </select>
+
+    <select id="selectCityVersions" resultType="com.loong.modules.brand.entity.BrandPlan">
+        SELECT * FROM mc04_ism_brand_plan
+        WHERE mc04_org_type_code = #{mc04OrgTypeCode}
+          AND za_occurrence_year = #{zaOccurrenceYear}
+          AND mc04_brand_plan_phase = #{phase}
+        ORDER BY mc04_version DESC
+    </select>
+
+</mapper>

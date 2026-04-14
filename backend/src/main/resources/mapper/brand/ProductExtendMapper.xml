@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loong.modules.brand.mapper.ProductExtendMapper">
+
+    <select id="selectOnSaleList" resultType="com.loong.modules.brand.entity.ProductExtend">
+        SELECT * FROM mc04_ism_brand_plan_product
+        WHERE ac_cgt_on_sale_flag = '1'
+          AND ac_cgt_is_plan_flag = '0'
+        ORDER BY ac_cgt_product_seq
+    </select>
+
+    <select id="selectPlanList" resultType="com.loong.modules.brand.entity.ProductExtend">
+        SELECT * FROM mc04_ism_brand_plan_product
+        WHERE ac_cgt_is_plan_flag = '1'
+        ORDER BY create_time DESC
+    </select>
+
+</mapper>

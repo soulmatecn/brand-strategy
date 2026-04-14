@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.loong.modules.brand.mapper.BrandPlanItemMapper">
+
+    <select id="selectByPlanId" resultType="com.loong.modules.brand.entity.BrandPlanItem">
+        SELECT * FROM mc04_ism_brand_plan_item
+        WHERE mc04_brand_plan_id = #{mc04BrandPlanId}
+        ORDER BY ac_cgt_name, brand_plan_year
+    </select>
+
+    <select id="countByCartonCode" resultType="int">
+        SELECT COUNT(*) FROM mc04_ism_brand_plan_item
+        WHERE ac_cgt_carton_code = #{acCgtCartonCode}
+    </select>
+
+    <insert id="batchInsert" parameterType="java.util.List">
+        INSERT INTO mc04_ism_brand_plan_item (
+            mc04_brand_plan_item_id, mc04_brand_plan_id, brand_plan_year,
+            ac_cgt_carton_code, ac_cgt_name, mc04_cgt_brand_plan_report_qty,
+            mc04_brand_item_formulate_status, mc04_cgt_brand_plan_sale_qty,
+            mc04_brand_item_feedback_status, mc04_cgt_brand_plan_feedback_qty,
+            mc04_cgt_brand_plan_feedback_opinion, icom_code,
+            create_id, create_name, create_time
+        ) VALUES
+        <foreach collection="list" item="item" separator=",">
+            (
+                #{item.mc04BrandPlanItemId}, #{item.mc04BrandPlanId}, #{item.brandPlanYear},
+                #{item.acCgtCartonCode}, #{item.acCgtName}, #{item.mc04CgtBrandPlanReportQty},
+                #{item.mc04BrandItemFormulateStatus}, #{item.mc04CgtBrandPlanSaleQty},
+                #{item.mc04BrandItemFeedbackStatus}, #{item.mc04CgtBrandPlanFeedbackQty},
+                #{item.mc04CgtBrandPlanFeedbackOpinion}, #{item.icomCode},
+                #{item.createId}, #{item.createName}, NOW()
+            )
+        </foreach>
+    </insert>
+
+    <select id="selectProvinceSummaryByYear" resultType="com.loong.modules.brand.entity.BrandPlanItem">
+        SELECT i.* FROM mc04_ism_brand_plan_item i
+        INNER JOIN mc04_ism_brand_plan p ON i.mc04_brand_plan_id = p.mc04_brand_plan_id
+        WHERE p.za_occurrence_year = #{zaOccurrenceYear}
+          AND p.icom_code = #{icomCode}
+          AND p.mc04_brand_plan_phase = 'REPORT'
+          AND p.mc04_brand_plan_status = '04'
+          AND i.brand_plan_year = #{brandPlanYear}
+        ORDER BY i.ac_cgt_name
+    </select>
+
+</mapper>

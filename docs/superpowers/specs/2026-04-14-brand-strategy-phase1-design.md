@@ -50,77 +50,29 @@ mc04_ism_brand_plan (规划主表)
 mc04_ism_brand_plan_audit (审批记录)
 ```
 
-### 3.2 表结构
+### 3.2 表结构（采用 alu 原始设计）
 
 #### mc04_ism_brand_plan_product（品规属性设置表）
 
-| 字段 | 类型 | 说明 |
-|------|------|------|
-| id | bigint | 主键 |
-| ac_cgt_carton_code | varchar(50) | 卷烟条码 |
-| ac_cgt_name | varchar(100) | 卷烟名称 |
-| ac_cgt_price_segment_name | varchar(50) | 价位段 |
-| ac_cgt_medium_brance_flag | varchar(10) | 是否中支 (Y/N) |
-| ac_cgt_tiny_flag | varchar(10) | 是否细支 (Y/N) |
-| ac_cgt_tar_val | decimal(5,2) | 焦油含量 |
-| ac_cgt_tax_allot_price | decimal(12,2) | 调拨价(标准条) |
-| ac_cgt_trade_price | decimal(12,2) | 批发价(标准条) |
-| ac_cgt_product_type_code | varchar(20) | 品规类型 (IS_MA_PRODUCT_TYPE字典) |
-| ac_cgt_new_product_flag | varchar(10) | 是否新品 (Y/N) |
-| ac_cgt_focus_product_flag | varchar(10) | 是否关注品规 (Y/N) |
-| ac_cgt_on_sale_flag | varchar(10) | 是否在销 (Y/N) |
-| za_occurrence_year | int | 规划年度 |
-| mc04_org_type_code | varchar(50) | 组织编码(地市编码) |
-| create_time | datetime | 创建时间 |
-| update_time | datetime | 更新时间 |
+采用 alu 提供的原始 DDL，以 `product_id` 为主键，`ac_cgt_carton_code` 为业务唯一键。
+关键字段：是否在销（`ac_cgt_on_sale_flag`）、是否规划烟（`ac_cgt_is_plan_flag`）、品规类型、是否新品、是否关注品规。
+在销烟不可删除，规划烟可新增/删除。
 
-#### mc04_ism_brand_plan（销量规划主表）
+#### mc04_ism_brand_plan（年度品规布局规划主表）
 
-| 字段 | 类型 | 说明 |
-|------|------|------|
-| id | bigint | 主键 |
-| mc04_brand_plan_name | varchar(200) | 规划名称 |
-| za_occurrence_year | int | 规划起始年份 |
-| mc04_brand_plan_begin_year | int | 起始年份 |
-| mc04_brand_plan_end_year | int | 截止年份 |
-| mc04_org_type_code | varchar(50) | 组织编码(地市编码) |
-| mc04_org_type_name | varchar(100) | 组织名称(地市名称) |
-| mc04_brand_plan_status | varchar(20) | 状态 (待填报/保存/待区域审核/区域驳回/区域已审核) |
-| mc04_plan_type | varchar(20) | 规划类型 (REPORT-销区提报/BRAND-品牌部编制) |
-| mc04_version | int | 版本号 |
-| mc04_parent_plan_id | bigint | 关联的销区规划ID (品牌部编制时关联) |
-| audit_opinion | varchar(500) | 审核意见 |
-| create_name | varchar(50) | 创建人 |
-| create_time | datetime | 创建时间 |
-| update_time | datetime | 更新时间 |
+采用 alu 原始 DDL，以 `mc04_brand_plan_id` 为主键。
+关键字段：`phase`（REPORT 销区提报 / FORMULATE 品牌部编制）、`status`（00待填报 01保存 02待审核 03驳回 04已审核）、`feedback_opinion`（驳回意见）、版本号。
+明细关联查询：`WHERE mc04_brand_plan_id = ?`，按 `brand_plan_year` 组装返回。
 
-#### mc04_ism_brand_plan_item（销量规划明细表）
+#### mc04_ism_brand_plan_item（年度品规布局规划明细表）
 
-| 字段 | 类型 | 说明 |
-|------|------|------|
-| id | bigint | 主键 |
-| mc04_brand_plan_id | bigint | 规划主表ID |
-| ac_cgt_carton_code | varchar(50) | 卷烟条码 |
-| ac_cgt_name | varchar(100) | 卷烟名称 |
-| mc04_cgt_brand_plan_report_qty | decimal(12,2) | 规划销量(N年) |
-| mc04_cgt_brand_plan_report_qty_n1 | decimal(12,2) | 规划销量(N+1年) |
-| mc04_cgt_brand_plan_report_qty_n2 | decimal(12,2) | 规划销量(N+2年) |
-| mc04_cgt_brand_plan_report_qty_n3 | decimal(12,2) | 规划销量(N+3年) |
-| mc04_cgt_brand_plan_report_qty_n4 | decimal(12,2) | 规划销量(N+4年) |
-| create_time | datetime | 创建时间 |
-| update_time | datetime | 更新时间 |
+采用 alu 原始设计，**一年一行**，非五列横向扩展。
+关键字段：`brand_plan_year`（规划年份）、`mc04_cgt_brand_plan_report_qty`（提报量）、`mc04_cgt_brand_plan_sale_qty`（规划量，品牌部编制后填入）。
+同一品规同一规划年份唯一（`brand_plan_id + brand_plan_year + ac_cgt_carton_code`）。
 
-#### mc04_ism_brand_plan_audit（审批记录表）
+#### mc04_ism_brand_plan_history（历史参考销量表）
 
-| 字段 | 类型 | 说明 |
-|------|------|------|
-| id | bigint | 主键 |
-| mc04_brand_plan_id | bigint | 规划主表ID |
-| mc04_audit_status | varchar(20) | 审批状态 (APPROVED-通过/REJECTED-驳回) |
-| mc04_audit_opinion | varchar(500) | 审批意见 |
-| mc04_auditor_name | varchar(50) | 审批人 |
-| mc04_audit_time | datetime | 审批时间 |
-| create_time | datetime | 创建时间 |
+用于存储历史年度实际销量，供填报时参考填充。
 
 ## 4. 功能详细设计
 
