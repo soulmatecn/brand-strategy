@@ -54,8 +54,7 @@ export default ({
       port: 2888,
       proxy: {
         '/api': {
-          target: 'http://localhost',
-          //target: 'https://saber3.bladex.cn/api',
+          target: 'http://47.85.47.79:8080',
           changeOrigin: true,
           rewrite: path => path.replace(/^\/api/, ''),
         },

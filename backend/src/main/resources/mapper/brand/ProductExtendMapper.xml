@@ -15,4 +15,9 @@
         ORDER BY create_time DESC
     </select>
 
+    <select id="countByCartonCode" resultType="int">
+        SELECT COUNT(*) FROM mc04_ism_brand_plan_product
+        WHERE ac_cgt_carton_code = #{cartonCode}
+    </select>
+
 </mapper>

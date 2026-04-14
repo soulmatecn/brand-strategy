@@ -5,7 +5,7 @@
     <groupId>com.loong</groupId>
     <artifactId>loong-server</artifactId>
     <version>1.0.0.RELEASE</version>
-    <packaging>maven-archetype</packaging>
+    <packaging>jar</packaging>
 
     <name>loong-server-archetype</name>
 

@@ -18,4 +18,9 @@ public interface ProductExtendMapper extends BaseMapper<ProductExtend> {
      * 查询规划品规
      */
     List<ProductExtend> selectPlanList();
+
+    /**
+     * 根据箱码统计数量
+     */
+    int countByCartonCode(@Param("cartonCode") String cartonCode);
 }

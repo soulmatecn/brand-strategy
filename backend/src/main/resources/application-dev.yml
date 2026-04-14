@@ -3,7 +3,7 @@ spring:
   data:
     redis:
       ##redis 单机环境配置
-      host: 192.168.1.199
+      host: 127.0.0.1
       port: 6379
       password:
       database: 0
@@ -15,18 +15,9 @@ spring:
       #  commandTimeout: 5000
   datasource:
     # MySql
-    url: jdbc:mysql://localhost:3306/loong_brand?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    url: jdbc:mysql://127.0.0.1:3306/loong_brand?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf-8
     username: loong
     password: loong123456
-    password: root
-    # PostgreSQL
-    #url: jdbc:postgresql://127.0.0.1:5432/bladex_boot
-    #username: postgres
-    #password: 123456
-    # Oracle
-    #url: jdbc:oracle:thin:@//127.0.0.1:1521/ORCLPDB
-    #username: BLADEX_BOOT
-    #password: BLADEX_BOOT
     # SqlServer
     #url: jdbc:sqlserver://127.0.0.1:1433;DatabaseName=bladex_boot
     #username: bladex_boot

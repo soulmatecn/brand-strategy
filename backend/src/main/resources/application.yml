@@ -1,6 +1,6 @@
 #服务器配置
 server:
-  port: 80
+  port: 8080
   undertow:
     threads:
       # 设置IO线程数, 它主要执行非阻塞的任务,它们会负责多个连接, 默认设置每个CPU核心一个线程
@@ -50,9 +50,9 @@ spring:
 
 # mybatis
 mybatis-plus:
-  mapper-locations: classpath:org/springblade/**/mapper/*Mapper.xml
+  mapper-locations: classpath*:mapper/**/*.xml,classpath*:org/springblade/**/mapper/*Mapper.xml
   #实体扫描，多个package用逗号或者分号分隔
-  typeAliasesPackage: org.springblade.**.entity
+  typeAliasesPackage: com.loong.**.entity,org.springblade.**.entity
   #typeEnumsPackage: org.springblade.dashboard.entity.enums
   global-config:
     # 关闭MP3.0自带的banner
@@ -143,7 +143,7 @@ flowable:
   label-font-name: \u5B8B\u4F53
   annotation-font-name: \u5B8B\u4F53
   check-process-definitions: false
-  database-schema-update: false
+  database-schema-update: true
   async-executor-activate: false
   async-history-executor-activate: false
   app:
@@ -157,6 +157,9 @@ flowable:
   form:
     enabled: false
   content:
+    enabled: false
+  # 完全禁用flowable
+  engine:
     enabled: false
 
 #报表配置
@@ -245,6 +248,9 @@ blade:
         - /blade-chat/weixin/**
       #开启错误日志入库
       error-log: true
+  #flowable配置
+  flowable:
+    enabled: false
   #xss配置
   xss:
     enabled: true
